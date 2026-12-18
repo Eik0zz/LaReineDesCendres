@@ -1,0 +1,39 @@
+/* Décor de lecture uniquement. Pas de calque, de requête image ou d’animation sur mobile. */
+.guardian-margins { display: none; }
+
+@media (min-width: 1280px) and (min-height: 640px) and (hover: hover) and (pointer: fine) {
+  #reading-area { position: relative; }
+  .guardian-margins {
+    --watch-top: calc(var(--reading-header, 88px) + 243px);
+    --watch-extra: clamp(0px, (100vw - 1300px) / 5, 110px);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: inherit;
+    column-gap: inherit;
+    padding-inline: inherit;
+    pointer-events: none;
+  }
+  .guardian-slot--nox { grid-column: 1; }
+  .guardian-slot--void { grid-column: 3; }
+  .guardian-slot { min-inline-size: 0; }
+  .guardian-slot::before {
+    content: "";
+    display: block;
+    position: sticky;
+    top: var(--watch-top);
+    inline-size: min(calc(190px + var(--watch-extra)), calc((100vh - var(--watch-top) - 22px) * .49), 290px);
+    aspect-ratio: .49;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    opacity: .53;
+    mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent),
+                linear-gradient(180deg, transparent, #000 12%, #000 79%, transparent);
+    mask-composite: intersect;
+  }
+  .guardian-slot--nox::before {
+    margin-inline-start: calc(100% - min(calc(190px + var(--watch-extra)), calc((100vh - var(--watch-top) - 22px) * .49), 290px));
+    background-image: url("media/veille-nox.webp");
+  }
+  .guardian-slot--void::before { opacity: .48; background-image: url("media/neon-carmin-sans-deux-ecrans.webp"); }
+}

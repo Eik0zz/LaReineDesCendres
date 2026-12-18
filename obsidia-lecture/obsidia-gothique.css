@@ -405,3 +405,73 @@ html:has(#now:not([hidden])){scroll-padding-top:var(--reading-header)}
  .cover-brand__initials {font-size:.68rem;}
 }
 .logo-temoin-sans .cover-brand,.logo-temoin-sans img[data-logo-src] {visibility:hidden;}
+
+/* The desktop dock keeps its original lit progress line: only its hit area is new. */
+.now-seek{display:none}
+@media(min-width:1050px){
+ #desktop-audio .now-seek{
+  display:block;position:absolute;z-index:2;inset:auto 8px 0;
+  box-sizing:border-box;width:calc(100% - 16px);height:13px;
+  margin:0;padding:0;border:0;border-radius:3px;
+  appearance:none;-webkit-appearance:none;background:transparent;
+  cursor:pointer;touch-action:pan-y;
+ }
+ #desktop-audio .now-seek:disabled{pointer-events:none}
+ #desktop-audio .now-seek:focus-visible{outline:2px solid #9ef9ff;outline-offset:-2px}
+ #desktop-audio .now-seek::-webkit-slider-runnable-track{height:13px;background:transparent}
+ #desktop-audio .now-seek::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;width:2px;height:13px;border:0;background:transparent
+ }
+ #desktop-audio .now-seek::-moz-range-track,#desktop-audio .now-seek::-moz-range-progress{height:13px;background:transparent}
+ #desktop-audio .now-seek::-moz-range-thumb{width:2px;height:13px;border:0;background:transparent}
+}
+
+/* The players' top edge hides the artwork's lower crop without framing the figures. */
+#now .now-art{padding:0;border:0;border-radius:0;background:transparent;margin-bottom:-3px}
+#now .now-art img{border-radius:0}
+
+/* A dedicated game launcher, distinct from the reading and music controls. */
+.entry-launch .hero-arena{
+ position:relative; isolation:isolate; text-align:left; gap:.68rem;
+ min-height:70px; padding:.48rem .76rem .48rem .49rem;
+ color:#fff1f7; border-color:#ee639e; border-radius:3px 12px 3px 3px;
+ background:
+  linear-gradient(132deg,transparent 58%,#eb529518 58.2%,transparent 84%) padding-box,
+  repeating-linear-gradient(0deg,#ff94c40b 0 1px,transparent 1px 5px) padding-box,
+  linear-gradient(110deg,#16132a,#201222 54%,#421528) padding-box;
+ box-shadow:inset 0 0 0 2px #100a17,inset 0 0 16px #f473da33,0 0 14px #eb5dd943;
+}
+.entry-launch .hero-arena::after{
+ content:""; position:absolute; inset:auto 8px 4px auto; width:24px;height:7px;pointer-events:none;
+ background:repeating-linear-gradient(126deg,transparent 0 3px,#ed6ba9 3px 5px,transparent 5px 7px);
+ opacity:.75;
+}
+.entry-launch .hero-arena .game-pad{
+ width:48px;height:43px; border:1px solid #fb97c8bb; border-left:2px solid #ffb1db;
+ border-radius:3px 8px 3px 3px; color:#ffe2f0;
+ background:radial-gradient(ellipse at 38% 38%,#922755,#251327 72%,#151322);
+ box-shadow:inset 0 0 9px #ed53934d,0 0 12px #fb499769;
+}
+.entry-launch .game-pad svg{width:37px;height:28px;filter:drop-shadow(0 0 4px #ff5daa)}
+.entry-launch .hero-arena .game-text{gap:.32rem}
+.entry-launch .hero-arena .game-text strong{
+ font:700 .89rem/1.07 var(--signal,system-ui);letter-spacing:.035em;text-transform:uppercase;
+ color:#fff0f8;text-shadow:0 0 12px #f78bc6a0;
+}
+.entry-launch .hero-arena .game-cta{
+ justify-self:start;display:inline-block;margin-top:.04rem;padding:.13rem .38rem;
+ border:1px solid #fe7db5;background:#631b43;color:#fff4fb;border-radius:2px;
+ font:700 .58rem/1 var(--signal,system-ui);letter-spacing:.12em;text-transform:uppercase;
+}
+.entry-launch .hero-arena:hover,.entry-launch .hero-arena:focus-visible{
+ background:linear-gradient(110deg,#291735,#541933);outline:2px solid #ffc8e6;outline-offset:3px;
+ box-shadow:inset 0 0 0 2px #371028,0 0 18px #ee5f9a80;
+}
+@media(max-width:620px){
+ .entry-launch .hero-arena{gap:.3rem;min-height:60px;padding:.3rem .28rem;}
+ .entry-launch .hero-arena .game-pad{width:28px;height:31px}
+ .entry-launch .hero-arena .game-pad svg{width:25px;height:22px}
+  .entry-launch .hero-arena .game-text strong{font-size:.68rem;letter-spacing:0}
+ .entry-launch .hero-arena .game-cta{font-size:.53rem;padding:.12rem .27rem}
+ .entry-launch .hero-arena::after{width:14px;opacity:.5}
+}

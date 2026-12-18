@@ -1,7 +1,7 @@
 'use strict';
 const q=(sel,r=document)=>r.querySelector(sel);
 const all=(sel,r=document)=>[...r.querySelectorAll(sel)];
-const sound=q('#sound'), now=q('#now'), volume=q('.volume input'), nowPlay=q('.now-play');
+const sound=q('#sound'), now=q('#now'), volume=q('.volume input'), nowPlay=q('.now-play'), nowSeek=q('.now-seek');
 const header=q('.header'), book=q('#recit'), progress=q('.progress i'), musicProgress=q('.now-progress');
 const dockBreakpoint=matchMedia('(min-width:1050px)');
 function placeDock(){
@@ -18,6 +18,7 @@ const localPlayback=()=>window.OBSIDIA_LOCALE?.playback()||{pause:'Mettre en pau
 const format=(time)=>{if(!Number.isFinite(time)||time<0)return '0:00';const s=Math.floor(time);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
 let current=null,playVersion=0,mode='paused',raf=0,bookmarkTimer=0,lastPoint=stored('point');
 let geometryDirty=true,bookTop=0,bookHeight=0,stops=[],headerPadding=0,lastRatio=-1;
+let lastScrollY=scrollY,followMusic=false,startingScroll=false,localizing=false;
 let size=Number(stored('font'))||0;
 function font(){
  document.documentElement.style.setProperty('--reader-size',(14/12+size*.095).toFixed(5)+'rem');
@@ -42,16 +43,24 @@ function resetSlider(el){
  if(!el)return;
  const s=q('[data-seek]',el);s.disabled=true;s.value=0;q('[data-time]',el).textContent='0:00';
 }
+function resetNowSeek(){
+ nowSeek.disabled=true;nowSeek.max='0';nowSeek.value='0';nowSeek.removeAttribute('aria-valuetext');
+ musicProgress.style.transform='scaleX(0)';
+}
 function sync(){
  const el=current;if(!el)return;
- const duration=sound.duration, known=Number.isFinite(duration)&&duration>0;
+ const duration=sound.duration, known=!sound.error&&Number.isFinite(duration)&&duration>0;
  const r=q('[data-seek]',el), t=q('[data-time]',el);
  if(known){
   r.max=String(duration);r.disabled=false;
   if(document.activeElement!==r||!r.matches(':active'))r.value=String(sound.currentTime);
   const caption=format(sound.currentTime)+' / '+format(duration);
   if(t.textContent!==caption)t.textContent=caption;
- }else resetSlider(el);
+  if(nowSeek.max!==String(duration))nowSeek.max=String(duration);
+  nowSeek.disabled=false;
+  if(!nowSeek.matches(':active'))nowSeek.value=String(sound.currentTime);
+  if(nowSeek.getAttribute('aria-valuetext')!==caption)nowSeek.setAttribute('aria-valuetext',caption);
+ }else{resetSlider(el);resetNowSeek();}
  const fill='scaleX('+(known?sound.currentTime/duration:0)+')';
  if(musicProgress.style.transform!==fill)musicProgress.style.transform=fill;
  if(known){const spoken=format(Number(r.value));if(r.getAttribute('aria-valuetext')!==spoken)r.setAttribute('aria-valuetext',spoken);}
@@ -63,16 +72,25 @@ function status(){
  icon(nowPlay,playing?'pause':'play');
  const copy=localPlayback();
  nowPlay.setAttribute('aria-label',playing?copy.pause:copy.resume);
+ nowSeek.setAttribute('aria-label',(document.documentElement.lang==='en'?'Position in ':'Position dans ')+current.dataset.song);
  q('.now-name span').textContent=mode==='error'?copy.error:playing?copy.playing:copy.paused;
 }
 async function toggle(el,automatic=false){
  if(!el)return;
  if(automatic&&el===current&&!sound.paused)return;
- if(!automatic&&el===current&&!sound.paused){++playVersion;sound.pause();mode='paused';status();return;}
+ if(!automatic){
+  // Both Play/Pause controls use this path. Scrolling cannot override a deliberate pause.
+  lastScrollY=scrollY;
+  if(el===current&&!sound.paused){
+   followMusic=false;
+   ++playVersion;sound.pause();mode='paused';status();return;
+  }
+  followMusic=true;
+ }
  if(el!==current){
   ++playVersion;
   if(current){state(current,false);resetSlider(current);q('[data-error]',current).hidden=true;}
-  sound.pause();current=el;sound.src=el.dataset.src;
+  resetNowSeek();sound.pause();current=el;sound.src=el.dataset.src;
   q('.now-name strong').textContent=el.dataset.song;
   q('.now-name a').setAttribute('href','#'+el.id);
    if(now.hidden){now.hidden=false;invalidateGeometry();}
@@ -103,14 +121,20 @@ for(const el of cues){
   sound.currentTime=Number(ev.currentTarget.value);sync();
  });
 }
-for(const event of ['timeupdate','durationchange','loadedmetadata'])sound.addEventListener(event,sync);
+nowSeek.addEventListener('input',()=>{
+ if(!current||nowSeek.disabled||!Number.isFinite(sound.duration))return;
+ sound.currentTime=Math.max(0,Math.min(sound.duration,Number(nowSeek.value)));
+ sync();
+});
+for(const event of ['timeupdate','durationchange','loadedmetadata','seeked','error'])sound.addEventListener(event,sync);
 for(const event of ['playing','pause','ended'])sound.addEventListener(event,()=>{if(current&&mode!=='error'){mode=sound.paused?'paused':'playing';status();}});
 sound.addEventListener('error',()=>{if(current&&sound.getAttribute('src')){mode='error';q('[data-error]',current).hidden=false;status();}});
 nowPlay.addEventListener('click',()=>void toggle(current));
 q('.now-stop').addEventListener('click',()=>{
  if(!current)return;
+ followMusic=false;lastScrollY=scrollY;
  ++playVersion;sound.pause();const was=current;current=null;
- sound.removeAttribute('src');sound.load();
+ sound.removeAttribute('src');sound.load();resetNowSeek();
  state(was,false);resetSlider(was);q('[data-error]',was).hidden=true;now.hidden=true;invalidateGeometry();
  const origin=q('.player-play',was), box=origin.getBoundingClientRect();
  (box.top>115&&box.bottom<innerHeight?origin:q('.wordmark')).focus({preventScroll:true});
@@ -153,7 +177,6 @@ function moveToReading(target){
  focus.focus({preventScroll:true});
  target.scrollIntoView({block:'start',behavior:'instant'});
 }
-let lastScrollY=scrollY,followMusic=false,startingScroll=false,localizing=false;
 // If several readers pass in one frame, pick the last one reached in that direction.
 function lastCrossedReader(stops,from,to){
  if(from===to)return -1;

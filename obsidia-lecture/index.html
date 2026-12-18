@@ -8,11 +8,12 @@
 <link rel="preload" href="media/cormorant.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="media/comfortaa.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="obsidia-gothique.css?v=28">
-<link rel="stylesheet" href="locale.css?v=14">
+<link rel="stylesheet" href="obsidia-gothique.css?v=37">
+<link rel="stylesheet" href="locale.css?v=31">
+<link rel="stylesheet" href="veille-obsidia.css?v=38">
 <script src="story-en.js?v=14" defer></script>
-<script src="locale.js?v=19" defer></script>
-<script src="reader.js?v=26" defer></script>
+<script src="locale.js?v=37" defer></script>
+<script src="reader.js?v=32" defer></script>
 <style>
 .entry-launch{gap:.65rem}
 .entry-launch .hero-arena{display:inline-flex;align-items:center;gap:.64rem;min-height:66px;padding:.44rem .82rem .44rem .53rem;color:#ffe8fc;background:linear-gradient(115deg,#291536,#231027 65%,#431645);border:1px solid #f88ad9;border-radius:4px;text-decoration:none;box-shadow:inset 0 0 16px #f473da38,0 0 16px #eb5dd947;transition:background .16s,box-shadow .16s}
@@ -22,7 +23,7 @@
 .entry-launch .game-text small{font:700 .68rem/1.18 var(--signal,system-ui);color:#efc9ed}
 .entry-launch .hero-arena:hover,.entry-launch .hero-arena:focus-visible{outline:2px solid #ffd1f4;outline-offset:3px;background:#48214f;box-shadow:0 0 17px #e888d886}
 @media(max-width:620px){
- .entry-launch{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.15fr) auto;gap:.4rem;width:min(100%,390px)}
+ .entry-launch{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.15fr);gap:.4rem;width:min(100%,390px)}
  .entry-launch #start-reading.launch-prologue{min-width:0;min-height:56px;padding:.53rem .36rem .53rem .61rem}
  .entry-launch #start-reading.launch-prologue span{font-size:.53rem;letter-spacing:.11em}
  .entry-launch #start-reading.launch-prologue strong{font-size:clamp(1.08rem,4.4vw,1.54rem)}
@@ -39,6 +40,7 @@
 <div class="progress" aria-hidden="true"><i></i></div>
 <header class="header"><div class="header-wrap">
  <a href="#accueil" class="wordmark"><img class="wordmark-emblem" data-logo-src="media/embleme-elora-poster.webp?v=29" width="29" height="29" alt="" aria-hidden="true"> <span>LA REINE <small>DES CENDRES</small></span></a>
+ <button type="button" class="language-switch language-switch--header" id="language-switch-header" data-language-switch aria-label="Lire en anglais" hidden><span data-language="fr" aria-hidden="true">FR</span><span class="language-separator" aria-hidden="true">/</span><span data-language="en" aria-hidden="true">EN</span></button>
 </div><div id="mobile-audio"></div>
 </header>
 <main id="accueil">
@@ -53,7 +55,7 @@
    <h1 id="titre"><span>La Reine</span><em>des Cendres</em></h1>
    <div class="hero-loc"><b>OBSIDIA</b><i></i></div>
    <p class="hero-quote">On disait que le monde était mort deux fois...</p>
-   <div class="hero-actions entry-launch"><button type="button" class="primary launch-prologue" id="start-reading" aria-controls="reading-area" aria-expanded="false" hidden><span>Commencer</span><strong>Le prologue</strong></button><a class="hero-arena" href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/arene-des-cendres.html" target="_blank" rel="noopener"><span class="game-pad" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8h9a4 4 0 0 1 4 3l1.2 4.5a2.1 2.1 0 0 1-3.5 2l-2.5-2.1H8.3l-2.5 2.1a2.1 2.1 0 0 1-3.5-2L3.5 11a4 4 0 0 1 4-3Z"/><path d="M8 10.5v4m-2-2h4"/><circle cx="16.4" cy="12.2" r=".65"/><circle cx="18.3" cy="13.8" r=".65"/></svg></span><span class="game-text"><strong>Jouer</strong><small>L’Arène des Cendres</small></span></a><button type="button" class="language-switch" id="language-switch" aria-label="Lire en anglais" hidden><span data-language="fr" aria-hidden="true">FR</span><span class="language-separator" aria-hidden="true">/</span><span data-language="en" aria-hidden="true">EN</span></button><noscript><a class="primary" href="#prologue">Lire le prologue</a></noscript></div>
+   <div class="hero-actions entry-launch"><button type="button" class="primary launch-prologue" id="start-reading" aria-controls="reading-area" aria-expanded="false" hidden><span>Commencer</span><strong>Le prologue</strong></button><a class="hero-arena" href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/arene-des-cendres.html" target="_blank" rel="noopener"><span class="game-pad" aria-hidden="true"><svg width="37" height="28" viewBox="0 0 42 32" fill="none"><path d="M12.5 6.3h17c4.3 0 7.5 3.1 8.6 7.6l2 8.1a4.9 4.9 0 0 1-8.3 4.7l-4.9-4.6H15.1l-4.9 4.6A4.9 4.9 0 0 1 1.9 22l2-8.1c1.1-4.5 4.3-7.6 8.6-7.6Z" fill="#14142a" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M7.8 7.9 10 5h4.5m19.7 2.9L32 5h-4.5M19 11h4" stroke="#f79bd4" stroke-width="1.6" stroke-linecap="round"/><path d="M10.9 10.1h2.5v3h3v2.5h-3v3h-2.5v-3h-3v-2.5h3Z" fill="#d9faff"/><circle cx="18.2" cy="18.2" r="1.5" fill="#8bbedd"/><circle cx="23.8" cy="18.2" r="1.5" fill="#8bbedd"/><circle cx="30.3" cy="10.9" r="1.25" fill="#ffb5d8"/><circle cx="33.2" cy="13.8" r="1.25" fill="#9af7ff"/><circle cx="30.3" cy="16.7" r="1.25" fill="#ffb5d8"/><circle cx="27.4" cy="13.8" r="1.25" fill="#bba5ff"/></svg></span><span class="game-text"><strong>L’Arène des Cendres</strong><span class="game-cta">Jouer</span></span></a><noscript><a class="primary" href="#prologue">Lire le prologue</a></noscript></div>
    <span class="author-signature"><span class="author-signature__name">Eik0z</span>
    <svg class="author-signature__mark" viewBox="0 0 263 111" aria-hidden="true" focusable="false">
   <defs>
@@ -81,7 +83,9 @@
   <img class="royal-seal" data-logo-src="media/embleme-elora-poster.webp?v=29" width="60" height="60" alt="" aria-hidden="true">
   <blockquote><p>« Entre. La première mélodie t’attend au seuil d’Obsidia. Les suivantes te trouveront en chemin. »</p><footer>Eiko, reine d’Obsidia</footer></blockquote>
  </aside>
- <div class="reading-grid" id="reading-area"><aside class="rail" aria-label="Suivre la lecture">
+ <div class="reading-grid" id="reading-area">
+  <div class="guardian-margins" aria-hidden="true"><div class="guardian-slot guardian-slot--nox"></div><div class="guardian-slot guardian-slot--void"></div></div>
+  <aside class="rail" aria-label="Suivre la lecture">
   <div class="rail-inner neon-frame"><span class="overline">OBSIDIA · I</span>
    <div class="text-controls" aria-label="Taille du texte"><button type="button" data-size="-1" aria-label="Réduire le texte">A−</button><button type="button" data-size="1" aria-label="Agrandir le texte">A+</button></div>
   </div>
@@ -735,13 +739,14 @@
 <figure class="story-art"><a href="media/le-duel.webp" class="view-art" aria-label="Agrandir : La cour du palais"><img src="media/le-duel.webp" alt="Eiko fait face à Aren dans la cour du palais. Carol et les gardiens sont derrière eux." width="1280" height="960" loading="lazy" decoding="async"></a><figcaption>La cour du palais</figcaption></figure>
 <figure class="story-art story-map"><a href="media/carte-obsidia.webp" class="view-art" aria-label="Agrandir : Carte nocturne d’Obsidia"><img src="media/carte-obsidia.webp" alt="Carte nocturne illustrée de la cité circulaire d’Obsidia." width="1280" height="853" loading="lazy" decoding="async"></a><figcaption>Carte nocturne d’Obsidia</figcaption></figure></article></div>
  <aside id="desktop-audio" aria-label="Lecteur de suivi"><div id="now" class="now-stack" hidden>
- <picture class="now-art"><source media="(prefers-reduced-motion: reduce)" srcset="media/casques.webp"><img src="media/eiko-carol.gif?v=google-original" width="464" height="432" alt="Eiko et Carol écoutent la musique, au milieu des néons." loading="lazy"></picture>
+ <picture class="now-art"><source media="(prefers-reduced-motion: reduce)" srcset="media/eiko-cendres-fixe.webp"><source media="(max-width: 1049px)" srcset="media/eiko-cendres-mobile.webp"><img src="media/eiko-cendres.webp" width="380" height="354" alt="Eiko se balance au rythme de la musique, entourée de notes et de cendres scintillantes." loading="lazy"></picture>
  <div class="now neon-frame" aria-label="Musique en cours">
  <button type="button" class="now-play" aria-label="Mettre en pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button>
  <div class="now-name"><span>EN COURS</span><strong></strong><a href="#musique-1" title="Revenir au lecteur" aria-label="Revenir au lecteur">↗</a></div>
  <label class="volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h3v7H5a1 1 0 0 1-1-1v-6Zm16 0h-3v7h2a1 1 0 0 0 1-1v-6Z"/></svg><input type="range" min="0" max="100" value="45" aria-label="Volume de la musique"></label>
  <button type="button" class="now-stop" aria-label="Arrêter la musique" title="Arrêter la musique">×</button>
  <i aria-hidden="true" class="now-progress"></i>
+ <input class="now-seek" type="range" min="0" max="0" step="1" value="0" aria-label="Position dans le morceau" disabled>
 </div></div></aside></div>
  <div id="reading-end" class="reading-end">
  <section class="orientation neon-frame" id="sommaire" aria-labelledby="titres"><div class="orientation-head"><p class="overline">ARCHIVES DE LECTURE</p><h2 id="titres">Choisir un épisode</h2></div>

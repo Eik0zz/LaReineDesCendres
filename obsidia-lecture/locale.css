@@ -1,4 +1,4 @@
-/* A compact two-letter language control that fits beside the arena link. */
+/* A compact language control in the sticky header. */
 .language-switch[hidden]{display:none}
 .language-switch{
  display:inline-flex;align-items:center;justify-content:center;gap:.22rem;flex:none;
@@ -18,3 +18,6 @@
 }
 /* Locale changes restore their own reading anchor instead of using Chrome's. */
 html[data-obsidia-localizing],html[data-obsidia-localizing] body{overflow-anchor:none}
+
+/* Keep the language switch at the far right of the fixed reading header. */
+.header .language-switch--header{margin-inline-start:auto;padding-inline:.65rem}

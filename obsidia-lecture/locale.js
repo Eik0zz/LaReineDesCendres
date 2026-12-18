@@ -62,7 +62,7 @@
   'Eiko fait face à Aren dans la cour du palais. Carol et les gardiens sont derrière eux.':'Eiko faces Aren in the palace courtyard. Carol and the guardians stand behind them.',
   'Carte nocturne illustrée de la cité circulaire d’Obsidia.':'An illustrated nighttime map of the circular city of Obsidia.',
   'Lecteur de suivi':'Floating music player',
-  'Eiko et Carol écoutent la musique, au milieu des néons.':'Eiko and Carol listen to music amid the neon lights.',
+  'Eiko se balance au rythme de la musique, entourée de notes et de cendres scintillantes.':'Eiko sways to the music, surrounded by notes and shimmering ash.',
   'Musique en cours':'Current track',
   'Mettre en pause':'Pause',
   'Revenir au lecteur':'Return to the player',
@@ -90,11 +90,11 @@
  window.OBSIDIA_LOCALE = {
   playback:()=>playbackLabels[document.documentElement.lang === 'en' ? 'en' : 'fr'],
   start({beforeChange,afterChange}){
-   const el = document.getElementById('language-switch');
+   const switches = [...document.querySelectorAll('[data-language-switch]')];
    const root = document.documentElement;
    const source = window.OBSIDIA_STORY_EN;
    const paragraphs = [...document.querySelectorAll('p[data-original]')];
-   if(!el || !Array.isArray(source) || source.length !== paragraphs.length || !paragraphs.length
+   if(!switches.length || !Array.isArray(source) || source.length !== paragraphs.length || !paragraphs.length
       || !paragraphs.every((_,i) => typeof source[i] === 'string' && source[i].trim())) return;
    words.set('On disait que le monde était mort deux fois...',source[0].trimEnd().replace(/[.…]+$/u,'')+'...');
 
@@ -102,7 +102,7 @@
    const attrs = [];
    const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
     acceptNode(node){
-     return node.parentElement?.closest('[data-original],script,style,svg,noscript,template,#language-switch') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+     return node.parentElement?.closest('[data-original],script,style,svg,noscript,template,[data-language-switch]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
     }
    });
    for(let node = walker.nextNode(); node; node = walker.nextNode()){
@@ -112,7 +112,7 @@
     if(en)strings.push([node,raw,match[1]+en+match[3]]);
    }
    for(const node of document.querySelectorAll('[aria-label],[alt],[title],meta[name="description"],[data-chapter]')){
-    if(node === el)continue;
+    if(node.matches('[data-language-switch]'))continue;
     for(const key of ['aria-label','alt','title','content','data-chapter']){
      const raw = node.getAttribute(key);
      if(raw===null)continue;
@@ -126,8 +126,10 @@
    });
    const syncSwitch = ()=>{
     const french = root.lang!=='en';
-    el.setAttribute('aria-label',french?'Lire en anglais':'Read in French');
-    for(const span of el.querySelectorAll('[data-language]'))span.toggleAttribute('data-active',span.dataset.language===root.lang);
+    for(const el of switches){
+     el.setAttribute('aria-label',french?'Lire en anglais':'Read in French');
+     for(const span of el.querySelectorAll('[data-language]'))span.toggleAttribute('data-active',span.dataset.language===root.lang);
+    }
    };
    const anchors = [...document.querySelectorAll('.hero-inner,.royal-note,.chapter-title,.cue,p[data-original],.story-art,#sommaire,.outro,.site-footer')];
    function anchorReadingPosition(){
@@ -171,12 +173,12 @@
      root.removeAttribute('data-obsidia-localizing');
     });
    }
-   el.hidden=false;
+   for(const el of switches)el.hidden=false;
    syncSwitch();
    let last=null;
    try{last=localStorage.getItem('obsidia.reader.language');}catch{}
    if(last==='en') apply('en',false);
-   el.addEventListener('click',()=>{
+   for(const el of switches)el.addEventListener('click',()=>{
     const language=root.lang==='en'?'fr':'en';
     apply(language,true);
     try{localStorage.setItem('obsidia.reader.language',language);}catch{}
