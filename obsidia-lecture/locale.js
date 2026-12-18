@@ -96,7 +96,7 @@
    const paragraphs = [...document.querySelectorAll('p[data-original]')];
    if(!el || !Array.isArray(source) || source.length !== paragraphs.length || !paragraphs.length
       || !paragraphs.every((_,i) => typeof source[i] === 'string' && source[i].trim())) return;
-   words.set('On disait que le monde était mort deux fois.',source[0]);
+   words.set('On disait que le monde était mort deux fois...',source[0].trimEnd().replace(/[.…]+$/u,'')+'...');
 
    const strings = [];
    const attrs = [];

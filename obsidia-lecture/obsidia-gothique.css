@@ -25,7 +25,6 @@ body{background:
 .hero::after{height:4px;opacity:1;background:linear-gradient(90deg,#160219,#ef50a0 13%,#9f43f2 26%,transparent 42%,#c668fa 49%,#f2b5fe 50%,#68dafa 52%,transparent 60%,#0f586e 73%,#6be1fb 88%,#0b2a4b)}
 .hero .hero-scrim{background:linear-gradient(90deg,#0b0615f0,#0a0613ae 18%,#150a2578 35%,transparent 61%),linear-gradient(0deg,#080611df,transparent 23%);box-shadow:none}
 .hero-panorama::after{inset:0;background:
- url('media/sceau-obsidia.svg') top 22px right 22px/47px auto,
  linear-gradient(90deg,#df62ff,transparent) top left/13vw 3px,
  linear-gradient(0deg,#782cc435,#ef9fff) top left/3px 75px,
  linear-gradient(270deg,#75efff,transparent) bottom right/17vw 3px,
@@ -149,7 +148,7 @@ body{background:
 @media(max-width:850px){
  .hero .hero-scrim{background:linear-gradient(0deg,#0a0812,#0e0920a3 16%,transparent 54%)}
  .hero h1{font-size:clamp(3.42rem,12.6vw,6.35rem)}
- .hero-panorama::after{background-size:35px auto,13vw 2px,2px 40px,17vw 2px,2px 40px}
+ .hero-panorama::after{background-size:13vw 2px,2px 40px,17vw 2px,2px 40px}
 }
 @media(max-width:650px){
  .header nav a,.site-footer nav a{font-size:.82rem}
@@ -283,7 +282,8 @@ html:has(#now:not([hidden])){scroll-padding-top:var(--reading-header)}
  .portrait-frame{width:clamp(27px,8vw,38px)}
  .portrait-frame.portrait-eiko{width:clamp(30px,8.5vw,41px)}
 }
-.royal-note .royal-seal{width:100%;aspect-ratio:1;background:url('media/sceau-obsidia.svg') center/contain no-repeat;filter:drop-shadow(0 0 8px #98eaff80)}
+.royal-note .royal-seal{display:block;width:100%;height:auto;aspect-ratio:1;background:none;filter:none}
+.wordmark .wordmark-emblem{display:block;width:29px;height:29px;flex:none}
 .now-stack .now-art{overflow:visible}
 @media(min-width:1050px){
  #desktop-audio .now-stack .now-name{display:grid;grid-template-columns:minmax(0,1fr) 1.2rem;align-self:stretch}
@@ -294,3 +294,114 @@ html:has(#now:not([hidden])){scroll-padding-top:var(--reading-header)}
  #desktop-audio .now-stack .volume{grid-column:1/-1;grid-row:2}
  #desktop-audio .now-stack .volume input{flex:1}
 }
+
+/* Keep the phone's sticky dock cheap to paint while the story moves underneath. */
+@media(max-width:1049px){
+ .header{backdrop-filter:none;-webkit-backdrop-filter:none}
+ #mobile-audio .now.neon-frame{animation:none;--neon-turn:28deg}
+}
+
+/* WebViews mobiles : éviter de repeindre des masques et des néons complexes
+   en même temps que les illustrations glissent sous le lecteur fixe. */
+@media(max-width:1049px), (hover:none) and (pointer:coarse){
+ .header{background:#10101c;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+ #mobile-audio{background:#080b16}
+ .header .wordmark svg,.royal-note .royal-seal{filter:none}
+ .progress i,.story-art img{box-shadow:none}
+ .chapter,.chapter:nth-of-type(even){background:#10111b}
+ .neon-frame,.cue.neon-frame,.now.neon-frame,#mobile-audio .now.neon-frame{
+  animation:none;border-color:var(--rim,#624888);
+  background:linear-gradient(115deg,var(--inside,#151328),#0b0e18);
+  box-shadow:inset 2px 0 var(--edge-hot,#9a79dc);
+ }
+ .cue.neon-frame[data-state="playing"]{
+  border-color:var(--edge-hot,#9feaff);box-shadow:inset 2px 0 var(--edge-hot,#9feaff);
+ }
+ .chapter-title::after,.orientation::after,.outro::after,.guide::after{content:none}
+ .neon-frame::before,.cue[data-state="playing"] .portraits,.trackbar input{filter:none}
+ .cue .portrait-frame,.cue .portraits .portrait-frame img{clip-path:none;border-radius:22%}
+ #image-modal::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
+/* Signature d’auteur : lettrage original, décor fixe et nom en clair. */
+.hero .author-signature {
+ display:block;
+ position:relative;
+ width:min(clamp(10.7rem,20vw,15.2rem),100%);
+ margin:1.04rem 0 0;
+}
+.author-signature__mark { display:block; width:100%; height:auto; overflow:visible; }
+.author-signature__name {
+ position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+ overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;
+}
+@media(min-width:761px) {
+ .author-signature__mark { filter:drop-shadow(0 1px 5px #0a0317) drop-shadow(0 0 7px #b771f270); }
+}
+@media(max-width:760px) {
+ .hero .author-signature { margin-top:.85rem; }
+}
+@media(forced-colors:active) {
+ .author-signature__mark { filter:none; }
+ .author-signature__mark g { fill:CanvasText; }
+}
+
+
+/* Marque de couverture : sceau et monogramme, en dehors de l’illustration. */
+.hero .cover-brand {
+ position:absolute;z-index:2;top:clamp(11px,1.55vw,22px);right:clamp(11px,1.75vw,25px);
+ width:clamp(62px,7vw,98px);display:grid;justify-items:center;gap:2px;
+ pointer-events:none; text-align:center;
+}
+.hero .cover-emblem {display:block;width:100%;height:auto;}
+.cover-brand__initials {
+ display:block;padding:.20em .27em .26em .43em;color:#d0f0ff;background:#080e1a;
+ border:1px solid #556c8a;border-radius:2px;box-shadow:0 2px 6px #0008;
+ font:400 clamp(.79rem,1.26vw,1.08rem)/1 var(--goth);letter-spacing:.16em;
+ text-shadow:0 0 .50em #5ddeffad;
+}
+
+/* Typographie d'origine, comme gravée dans de la cendre et du métal refroidi. */
+.hero h1 {color:#eee9e8;text-shadow:0 2px #1f1923,0 5px 13px #090610}
+.hero h1 em {color:#e1cfc7;text-shadow:0 2px #4e2829,0 5px 14px #12060b}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+ .hero h1 > :is(span,em) {
+  --ash-metal:linear-gradient(180deg,#f6f1e9 5%,#d0cbd3 37%,#ada8b3 59%,#f0e2d9 73%,#9b8d95 90%);
+  background:url('media/cendre-grain.svg') 0 center/4.6em 1.16em repeat-x,var(--ash-metal);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;text-shadow:none;
+  -webkit-text-stroke:.004em #fae9e266;
+ }
+ .hero h1 > em {
+  --ash-metal:linear-gradient(180deg,#f7eee2 6%,#cac4ca 35%,#9f98a6 56%,#e0cacc 70%,#96555b 92%,#e38a70);
+ }
+ @media(min-width:851px) {
+  .hero h1 {filter:drop-shadow(0 2px 1px #351b25) drop-shadow(0 5px 9px #08050f);}
+ }
+}
+@media(forced-colors:active) {
+ .hero h1,.hero h1 > :is(span,em) {filter:none;background:none;color:CanvasText;-webkit-text-fill-color:CanvasText;-webkit-text-stroke:0;text-shadow:none;}
+}
+
+
+/* Isole les petites zones peintes, sans placer le texte dans un calque animé. */
+@media(max-width:1049px), (hover:none) and (pointer:coarse){
+ .hero-panorama::after{filter:none}
+ .hero .cover-brand,.now-stack .now-art,.story-art .view-art{contain:paint}
+ .hero .author-signature__mark{filter:none}
+}
+
+/* Un cadre coloré fixe évite de redessiner chaque section pendant le défilement. */
+.neon-frame,.cue.neon-frame,.now.neon-frame {animation:none;--neon-turn:28deg}
+.header{backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(min-width:1050px){
+ .header{background:#10101c}
+}
+
+
+/* Le sceau reste dans le ciel, au-dessus du gardien et de sa silhouette. */
+@media(max-width:850px) {
+ .hero .cover-brand {top:5px;right:9px;width:clamp(43px,11.5vw,53px);gap:1px;}
+ .cover-brand__initials {font-size:.68rem;}
+}
+.logo-temoin-sans .cover-brand,.logo-temoin-sans img[data-logo-src] {visibility:hidden;}
