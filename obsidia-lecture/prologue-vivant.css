@@ -1,0 +1,103 @@
+/* Only loaded with ?ambiance=1. Nothing is placed over the text. */
+.prologue-edges {
+ position:fixed;inset:0;pointer-events:none;z-index:2;
+}
+.prologue-edge {
+ position:absolute;inset:0;opacity:0;transition:opacity 1.15s ease;
+ background: radial-gradient(ellipse 32px 38% at 0% 57%,var(--left),transparent 100%),
+             radial-gradient(ellipse 38px 35% at 100% 56%,var(--right),transparent 100%);
+}
+.prologue-edge--opening{--left:#90b3cc31;--right:#8ea7d327}
+.prologue-edge--silence{--left:#4b6a9c1c;--right:#42406e15}
+.prologue-edge--city{--left:#78e7ff76;--right:#cc5dff80}
+.prologue-edge--palace{--left:#cadfff9a;--right:#695af25c}
+[data-prologue-light="opening"] .prologue-edge--opening,
+[data-prologue-light="silence"] .prologue-edge--silence,
+[data-prologue-light="city"] .prologue-edge--city,
+[data-prologue-light="palace"] .prologue-edge--palace{opacity:1}
+.prologue-vivant #prologue [data-scenelight]{position:relative;--signal-color:121,150,197}
+.prologue-vivant #prologue [data-scenelight="city"]{--signal-color:117,225,255}
+.prologue-vivant #prologue [data-scenelight="palace"]{--signal-color:210,226,255}
+.prologue-vivant #prologue [data-scenelight]::after {
+ content:"";position:absolute;inset-block:0;inset-inline-start:-10px;width:2px;
+ pointer-events:none;opacity:0;transform-origin:top;
+ background:linear-gradient(180deg,transparent,rgb(var(--signal-color)) 32%,rgba(var(--signal-color),.55) 78%,transparent);
+}
+.prologue-vivant #prologue .scenelight-reached::after{animation:obsidia-signal 1.8s cubic-bezier(.16,.8,.18,1) both}
+@keyframes obsidia-signal{
+ 0%{opacity:0;transform:scaleY(.04)}
+ 29%{opacity:.94;transform:scaleY(1)}
+ 66%{opacity:.66;transform:scaleY(1)}
+ 100%{opacity:.31;transform:scaleY(1)}
+}
+/* Native triggers progressively replace the JS-driven accent, not the scene selection. */
+@supports (timeline-trigger: --obsidia-signal view(46% 41%) entry 0% exit 100%) and (animation-trigger: --obsidia-signal play-forwards reset) and (trigger-scope: --obsidia-signal){
+ .prologue-vivant #prologue [data-scenelight]{
+  trigger-scope:--obsidia-signal;
+  timeline-trigger:--obsidia-signal view(46% 41%) entry 0% exit 100%;
+ }
+ .prologue-vivant #prologue [data-scenelight]::after{
+  animation:obsidia-signal 1.8s cubic-bezier(.16,.8,.18,1) both;
+  animation-trigger:--obsidia-signal play-forwards reset;
+ }
+}
+@media(min-width:1280px) and (min-height:640px) and (hover:hover) and (pointer:fine){
+ .prologue-edge{
+  background:radial-gradient(ellipse 19vw 39% at 0% 62%,var(--left),transparent 95%),
+             radial-gradient(ellipse 19vw 38% at 100% 64%,var(--right),transparent 95%);
+ }
+ .prologue-vivant .guardian-slot::before{transition:opacity 1.1s ease}
+ [data-prologue-light="opening"] .guardian-slot--nox::before{opacity:.39}
+ [data-prologue-light="opening"] .guardian-slot--void::before{opacity:.28}
+ [data-prologue-light="silence"] .guardian-slot--nox::before{opacity:.18}
+ [data-prologue-light="silence"] .guardian-slot--void::before{opacity:.12}
+ [data-prologue-light="city"] .guardian-slot--nox::before{opacity:.46}
+ [data-prologue-light="city"] .guardian-slot--void::before{opacity:.81;transition-duration:1.55s}
+ [data-prologue-light="palace"] .guardian-slot--nox::before{opacity:.79}
+ [data-prologue-light="palace"] .guardian-slot--void::before{opacity:.38}
+ .prologue-vivant #prologue [data-scenelight]::after{inset-inline-start:-16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .prologue-vivant .prologue-edges{display:none}
+ .prologue-vivant #prologue [data-scenelight]::after{display:none;animation:none}
+ .prologue-vivant .guardian-slot::before{transition:none}
+}
+
+/* Subsequent episodes: one stable color per scene, no change to the prose surface. */
+.prologue-edge--court{--left:#7797dd62;--right:#8e73d75f}
+.prologue-edge--guard{--left:#e0e9fb7a;--right:#8d58e579}
+.prologue-edge--warm{--left:#dca38f61;--right:#a667aa53}
+.prologue-edge--crystal{--left:#60caff85;--right:#7990f275}
+.prologue-edge--ash{--left:#a8947769;--right:#806c6770}
+.prologue-edge--gate{--left:#bc9c7166;--right:#a5758764}
+.prologue-edge--market{--left:#f0b85875;--right:#d667ca73}
+.prologue-edge--dusk{--left:#5784ab48;--right:#8068b65a}
+.prologue-edge--garden{--left:#64b7a176;--right:#82a8ca60}
+.prologue-edge--steel{--left:#b4d2ec81;--right:#806bb275}
+.prologue-edge--silver{--left:#c6e7ef77;--right:#b39dff6e}
+.prologue-edge--duel{--left:#7cb2ee72;--right:#bb7be779}
+.prologue-edge--frost{--left:#9acbdf6e;--right:#585b9a67}
+[data-prologue-light="court"] .prologue-edge--court,
+[data-prologue-light="guard"] .prologue-edge--guard,
+[data-prologue-light="warm"] .prologue-edge--warm,
+[data-prologue-light="crystal"] .prologue-edge--crystal,
+[data-prologue-light="ash"] .prologue-edge--ash,
+[data-prologue-light="gate"] .prologue-edge--gate,
+[data-prologue-light="market"] .prologue-edge--market,
+[data-prologue-light="dusk"] .prologue-edge--dusk,
+[data-prologue-light="garden"] .prologue-edge--garden,
+[data-prologue-light="steel"] .prologue-edge--steel,
+[data-prologue-light="silver"] .prologue-edge--silver,
+[data-prologue-light="duel"] .prologue-edge--duel,
+[data-prologue-light="frost"] .prologue-edge--frost{opacity:1}
+@media(max-width:850px){
+ .prologue-edge{
+  background:radial-gradient(ellipse 20px 38% at 0% 57%,var(--left),transparent 100%),
+             radial-gradient(ellipse 20px 35% at 100% 56%,var(--right),transparent 100%);
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ /* Keep the descriptive colors, but without fades, pulses or movement. */
+ .prologue-vivant .prologue-edges{display:block}
+ .prologue-vivant .prologue-edge{transition:none}
+}

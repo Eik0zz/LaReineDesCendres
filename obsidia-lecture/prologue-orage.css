@@ -1,0 +1,47 @@
+/* The original atmosphere and opacity transitions stay in prologue-vivant.css. */
+.guardian-storm{display:none}
+@media(min-width:1280px) and (min-height:640px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .prologue-orage-mounted .guardian-slot{
+  --storm-width:min(calc(190px + var(--watch-extra)),calc((100vh - var(--watch-top) - 22px) * .49),290px);
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;
+ }
+ .prologue-orage-mounted .guardian-slot::before,.prologue-orage-mounted .guardian-storm{
+  grid-area:1/1;align-self:start;justify-self:start;
+ }
+ .guardian-storm{
+  display:block;position:sticky;top:var(--watch-top);inline-size:var(--storm-width);
+  aspect-ratio:.49;overflow:hidden;isolation:isolate;pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent,#000 13%,#000 85%,transparent),
+             linear-gradient(180deg,transparent,#000 4%,#000 70%,transparent);
+  mask-composite:intersect;
+  --storm-color:177,199,230;--cloud-x:54%;--cloud-y:12%;--glint-x:38%;
+  --strike:url("media/prologue-eclair-palais.svg?v=42");--strike-delay:.84s;
+ }
+ .guardian-slot--nox .guardian-storm{margin-inline-start:calc(100% - var(--storm-width))}
+ .guardian-slot--void .guardian-storm{
+  --storm-color:155,131,208;--cloud-x:62%;--cloud-y:10%;--glint-x:39%;
+  --strike:url("media/prologue-eclair-carmin.svg?v=42");--strike-delay:1.88s;
+ }
+ .guardian-storm__light,.guardian-storm__bolt{position:absolute;inset:0;opacity:0}
+ .guardian-storm__light{
+  background:
+   radial-gradient(ellipse 32% 14% at var(--cloud-x) var(--cloud-y),rgba(var(--storm-color),.34),transparent 100%),
+   radial-gradient(ellipse 23% 17% at var(--glint-x) 40%,rgba(var(--storm-color),.16),transparent 96%),
+   radial-gradient(ellipse 28% 22% at 63% 31%,rgba(var(--storm-color),.09),transparent 100%);
+ }
+ .guardian-storm__bolt{background-image:var(--strike);background-size:100% 100%;background-repeat:no-repeat}
+ .prologue-orage-pass .guardian-storm__bolt{animation:obsidia-storm-bolt .86s var(--strike-delay) cubic-bezier(.27,.64,.30,1) both}
+ .prologue-orage-pass .guardian-storm__light{animation:obsidia-storm-cloud 1.55s calc(var(--strike-delay) - .08s) ease-out both}
+ @keyframes obsidia-storm-bolt{
+  0%{opacity:0}
+  13%{opacity:.59}
+  38%{opacity:.28}
+  100%{opacity:0}
+ }
+ @keyframes obsidia-storm-cloud{
+  0%{opacity:0}
+  17%{opacity:.58}
+  45%{opacity:.30}
+  100%{opacity:0}
+ }
+}

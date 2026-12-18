@@ -132,15 +132,22 @@
     }
    };
    const anchors = [...document.querySelectorAll('.hero-inner,.royal-note,.chapter-title,.cue,p[data-original],.story-art,#sommaire,.outro,.site-footer')];
+   function localeReferenceLine(reading){
+    return reading?Math.round(root.clientHeight*.57):document.querySelector('.header').getBoundingClientRect().bottom+18;
+   }
    function anchorReadingPosition(){
     const y=scrollY;
     if(y<8)return null;
-    const line=document.querySelector('.header').getBoundingClientRect().bottom+18;
+    const book=document.querySelector('#recit');
+    const box=book?.getBoundingClientRect();
+    const sceneLine=localeReferenceLine(true);
+    const reading=root.classList.contains('prologue-vivant')&&box&&box.top<sceneLine&&box.bottom>sceneLine;
+    const line=localeReferenceLine(reading);
     let chosen=null;
     for(const node of anchors){
      const box=node.getBoundingClientRect();
      if(!box.height || box.bottom<=line)continue;
-     chosen={node,offset:box.top-line,fraction:box.top<line?(line-box.top)/box.height:null};
+     chosen={node,reading,offset:box.top-line,fraction:box.top<line?(line-box.top)/box.height:null};
      break;
     }
     return chosen;
@@ -148,7 +155,7 @@
    function restoreReadingPosition(anchor){
     if(!anchor)return;
     const box=anchor.node.getBoundingClientRect();
-    const line=document.querySelector('.header').getBoundingClientRect().bottom+18;
+    const line=localeReferenceLine(anchor.reading);
     const offset=anchor.fraction===null?anchor.offset:-anchor.fraction*box.height;
     window.scrollBy({top:box.top-line-offset,behavior:'instant'});
    }

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 400" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="core" x1="0" x2="0" y1="0" y2="100%" gradientUnits="objectBoundingBox">
+   <stop stop-color="#9fcaff" stop-opacity=".38"/><stop offset=".25" stop-color="#f8fcff"/><stop offset=".74" stop-color="#e0edff"/><stop offset="1" stop-color="#afc7f7" stop-opacity=".08"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" x2="0" y1="0" y2="100%"><stop stop-color="#f3f8ff" stop-opacity=".72"/><stop offset="1" stop-color="#bbc7ff" stop-opacity="0"/></linearGradient>
+  <filter id="b" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="3.1"/></filter>
+  <path id="channel" d="M75 5 80 13 78 17 89 22 86 26 96 33 91 40 95 43 90 49 90 53 83 61 85 64 79 72 80 75 73 84 70 95"/>
+  <path id="branches" d="M89 22 98 21 103 23 107 21 120 25 126 22 133 25 139 24 M96 33 103 35 107 39 118 39 122 42 129 42 135 46 M91 40 82 44 79 50 71 52 67 58 61 60 58 65 48 67 39 73 M83 61 75 65 72 70 65 71 57 77 48 79 M79 50 77 56 73 61 M120 25 125 30 134 30 141 35 M73 84 67 87 61 94"/>
+ </defs>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g filter="url(#b)" stroke="#82baff">
+   <use href="#channel" stroke-width="5.6" opacity=".68"/><use href="#branches" stroke-width="3.8" opacity=".42"/>
+  </g>
+  <use href="#branches" stroke="#a9c8ff" opacity=".72" stroke-width=".66"/>
+  <use href="#channel" stroke="url(#core)" stroke-width="1.22"/>
+  <path d="M94 124C86 124 78 128 72 135L66 143M63 150 56 159 50 173 45 183M80 139 88 136 97 136" stroke="url(#rim)" stroke-width=".56" opacity=".56"/>
+ </g>
+</svg>
