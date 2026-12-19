@@ -40,8 +40,9 @@
   'LE RÉCIT CONTINUE':'THE STORY CONTINUES',
   'Partie II':'Part II',
   'Les Fissures du silence':'Cracks in the Silence',
-  'Lire la Partie II':'Read Part II (in French)',
+  'Lire la Partie II':'Read Part II',
   'Playlist complète':'Full playlist',
+  "Les lecteurs du site sont conçus pour l’écoute pendant la lecture. Chaque visiteur est responsable de l’usage qu’il en fait, y compris s’il choisit de télécharger, de rediffuser ou de réutiliser un morceau. Cet accès ne confère aucun de ces droits. Les liens vers les versions officielles se trouvent dans la":"The site’s music players are intended for listening while you read. Each visitor is responsible for how they use them, including if they choose to download, redistribute or reuse a track. Access to the players does not grant any of those rights. Links to the official releases can be found in the",
   'L’Arène des Cendres':'L’Arène des Cendres'
  }));
  const labels = new Map(Object.entries({

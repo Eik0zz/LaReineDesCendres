@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="locale.css?v=31">
 <link rel="stylesheet" href="veille-obsidia.css?v=38">
 <script src="story-en.js?v=14" defer></script>
-<script src="locale.js?v=42" defer></script>
+<script src="locale.js?v=45" defer></script>
 <script src="reader.js?v=32" defer></script>
 <script>
 const ambiance=new URLSearchParams(location.search).get('ambiance');
@@ -49,13 +49,15 @@ if(ambiance!=='off'){
  .entry-launch .game-text small{font-size:.58rem}
 }
 </style>
+
+<link rel="stylesheet" href="navigation-volumes.css?v=47">
 </head>
 <body>
 <a class="skip" href="#start-reading">Aller au bouton de lecture</a>
 <div class="progress" aria-hidden="true"><i></i></div>
 <header class="header"><div class="header-wrap">
  <a href="#accueil" class="wordmark"><img class="wordmark-emblem" data-logo-src="media/embleme-elora-poster.webp?v=29" width="29" height="29" alt="" aria-hidden="true"> <span>LA REINE <small>DES CENDRES</small></span></a>
- <button type="button" class="language-switch language-switch--header" id="language-switch-header" data-language-switch aria-label="Lire en anglais" hidden><span data-language="fr" aria-hidden="true">FR</span><span class="language-separator" aria-hidden="true">/</span><span data-language="en" aria-hidden="true">EN</span></button>
+ <div class="reading-head-actions"><a class="volume-nav" href="partie-2/"><span lang="fr">Partie II</span><span lang="en">Part II</span></a><button type="button" class="language-switch language-switch--header" id="language-switch-header" data-language-switch aria-label="Lire en anglais" hidden><span data-language="fr" aria-hidden="true">FR</span><span class="language-separator" aria-hidden="true">/</span><span data-language="en" aria-hidden="true">EN</span></button></div>
 </div><div id="mobile-audio"></div>
 </header>
 <main id="accueil">
@@ -92,6 +94,7 @@ if(ambiance!=='off'){
 </svg>
    </span>
    <img class="content-advisory" src="media/avertissement-16.png" width="660" height="134" alt="+16. Explicit Content : dépression, langage grossier et peur psychologique.">
+   <div class="hero-music-slot"><p class="hero-music-notice">Les lecteurs du site sont conçus pour l’écoute pendant la lecture. Chaque visiteur est responsable de l’usage qu’il en fait, y compris s’il choisit de télécharger, de rediffuser ou de réutiliser un morceau. Cet accès ne confère aucun de ces droits. Les liens vers les versions officielles se trouvent dans la <a class="hero-playlist" href="https://www.youtube.com/watch?v=oTN6cGmH2yM&amp;list=PLS2eu9_nYmvg&amp;pp=sAgC" target="_blank" rel="noopener">Playlist complète</a>.</p></div>
   </div>
  </section>
  <aside class="royal-note" aria-label="Message de la reine d’Obsidia">
@@ -770,7 +773,7 @@ if(ambiance!=='off'){
   </section>
  <div class="outro neon-frame">
   <div class="outro-cover"><picture><source media="(max-width:650px)" srcset="media/couverture-compact.webp"><img src="media/couverture.webp" width="1280" height="960" loading="lazy" alt="Couverture de La Reine des Cendres."></picture></div>
-  <div><p class="overline">LE RÉCIT CONTINUE</p><h2>Partie II</h2><p>Les Fissures du silence</p><div class="hero-actions"><a class="primary" href="https://sites.google.com/view/lareinedescendres/partie-2">Lire la Partie II</a><a class="secondary" href="https://www.youtube.com/watch?v=oTN6cGmH2yM&amp;list=PLS2eu9_nYmvg&amp;pp=sAgC">Playlist complète</a></div></div>
+  <div><p class="overline">LE RÉCIT CONTINUE</p><h2>Partie II</h2><p>Les Fissures du silence</p><div class="hero-actions"><a class="primary" href="partie-2/">Lire la Partie II</a><a class="secondary" href="https://sites.google.com/view/lareinedescendres/partie-2">Google Sites</a><a class="secondary" href="https://www.youtube.com/watch?v=oTN6cGmH2yM&amp;list=PLS2eu9_nYmvg&amp;pp=sAgC">Playlist complète</a></div></div>
  </div>
  </div>
 </main>
