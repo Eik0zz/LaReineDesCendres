@@ -112,3 +112,59 @@ html[lang=en] .volume-nav [lang=en]{display:inline}
 }
 
 @media(max-width:650px){.hero .hero-inner{--advisory-measure:15rem}}
+
+/* Sur téléphone, le décor de lecture ne doit jamais traverser le bandeau. */
+@media(max-width:1049px){
+ body:has(#start-reading[aria-expanded="true"]) > .header,
+ .header:has(#mobile-audio > #now:not([hidden])){
+  background:linear-gradient(112deg,#0d101b,#10111e 58%,#151121);
+  border-bottom-color:#b8d5ff36;
+  box-shadow:0 1px 0 #07080f;
+ }
+ /* Titre, Eiko et navigation partagent le même étage ; le lecteur reste entier. */
+ .header:has(#mobile-audio > #now:not([hidden])){
+  display:grid;
+  grid-template-columns:minmax(max-content,1fr) max-content minmax(max-content,1fr);
+  column-gap:4px;
+  align-items:center;
+ }
+ .header:has(#mobile-audio > #now:not([hidden])) > .header-wrap,
+ #mobile-audio:has(> #now:not([hidden])),
+ #mobile-audio > #now:not([hidden]){
+  display:contents;
+ }
+ .header:has(#mobile-audio > #now:not([hidden])) .wordmark{
+  grid-area:1 / 1;
+  justify-self:start;
+  margin-inline-start:clamp(7px,3vw,20px);
+ }
+ .header:has(#mobile-audio > #now:not([hidden])) .reading-head-actions{
+  grid-area:1 / 3;
+  justify-self:end;
+  margin-inline-end:clamp(7px,3vw,20px);
+ }
+ #mobile-audio > #now > .now-art{
+  grid-area:1 / 2;
+  align-self:end;
+  margin-block-start:1px;
+ }
+ #mobile-audio > #now > .now{
+  grid-area:2 / 1 / 3 / -1;
+  justify-self:center;
+  width:min(100%,520px);
+ }
+}
+@media(max-width:350px){
+ .header:has(#mobile-audio > #now:not([hidden])) .wordmark{margin-inline-start:2px}
+ .header:has(#mobile-audio > #now:not([hidden])) .reading-head-actions{margin-inline-end:2px}
+}
+/* Ultra-narrow layouts keep all controls and the art full-size. */
+@media(max-width:319px){
+ .header:has(#mobile-audio > #now:not([hidden])){
+  grid-template-columns:minmax(max-content,1fr) minmax(max-content,1fr);
+ }
+ .header:has(#mobile-audio > #now:not([hidden])) .wordmark{grid-area:2 / 1}
+ .header:has(#mobile-audio > #now:not([hidden])) .reading-head-actions{grid-area:2 / 2}
+ #mobile-audio > #now > .now-art{grid-column:1 / -1}
+ #mobile-audio > #now > .now{grid-row:3}
+}
