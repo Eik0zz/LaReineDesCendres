@@ -1,0 +1,14 @@
+/* Small preference next to the existing text controls; no reading layout changes. */
+.motion-choice{display:block;margin:.5rem 0 0;padding:.3rem .5rem;min-height:32px;border:1px solid #a68aca66;background:#171421;color:#d9c9ed;border-radius:4px;font:700 .61rem/1.1 var(--signal,system-ui);letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+.motion-choice:focus-visible{outline:2px solid #75e1ff;outline-offset:3px}
+.motion-choice[aria-pressed="false"]{color:#cec4d5;border-color:#a68aca44}
+.text-controls.mobile-text + .motion-choice{display:none}
+@media(max-width:850px){.text-controls.mobile-text + .motion-choice{display:block}}
+html[data-obsidia-motion="off"] .guardian-storm{display:none!important}
+html[data-obsidia-motion="off"] .prologue-edge,html[data-obsidia-motion="off"] .guardian-slot::before{transition:none!important}
+html[data-obsidia-motion="off"] [data-scenelight]::after{animation:none!important;display:none!important}
+/* An explicit user choice can enable only the low-frequency decorative storm. */
+@media(min-width:1280px) and (min-height:640px) and (hover:hover) and (pointer:fine){
+ html[data-obsidia-motion="on"].prologue-orage-pass .guardian-storm__bolt{animation:obsidia-storm-bolt .86s var(--strike-delay) cubic-bezier(.27,.64,.30,1) both!important}
+ html[data-obsidia-motion="on"].prologue-orage-pass .guardian-storm__light{animation:obsidia-storm-cloud 1.55s calc(var(--strike-delay) - .08s) ease-out both!important}
+}

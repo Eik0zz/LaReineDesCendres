@@ -5,12 +5,14 @@
  const scenery=document.querySelectorAll('.guardian-slot');
  const prologue=document.getElementById('les-eclats-de-lumiere');
  if(scenery.length!==2 || !prologue || !('IntersectionObserver' in window))return;
- const allowed=matchMedia('(min-width:1280px) and (min-height:640px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+ const allowed=matchMedia('(min-width:1280px) and (min-height:640px) and (hover:hover) and (pointer:fine)');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const motion=()=>root.dataset.obsidiaMotion?root.dataset.obsidiaMotion==='on':!reduced.matches;
  const pulseClass='prologue-orage-pass';
  const visible=new Set();
  let mounts=[], started=false, next=0, cleanup=0;
  function canPlay(){
-  if(!allowed.matches || document.hidden || !visible.size)return false;
+  if(!allowed.matches || !motion() || document.hidden || !visible.size)return false;
   const phase=root.dataset.prologueLight;
   if(phase==='opening')return false;
   // Keep the first strike for the darkening; direct chapter links can still play.
@@ -45,7 +47,7 @@
   reconcile();
  },{threshold:.24});
  function sync(){
-  if(!allowed.matches){
+  if(!allowed.matches||!motion()){
    stop();
    inView.disconnect();visible.clear();
    root.classList.remove('prologue-orage-mounted');
@@ -67,11 +69,12 @@
   root.classList.add('prologue-orage-mounted');
   mounts.forEach(el=>inView.observe(el));
  }
- const cues=new MutationObserver(reconcile);
- cues.observe(root,{attributes:true,attributeFilter:['data-prologue-light']});
+ const cues=new MutationObserver(records=>{if(records.some(r=>r.attributeName==='data-obsidia-motion'))sync();reconcile();});
+ cues.observe(root,{attributes:true,attributeFilter:['data-prologue-light','data-obsidia-motion']});
  document.addEventListener('visibilitychange',reconcile);
  window.addEventListener('pagehide',stop);
  window.addEventListener('pageshow',reconcile);
  allowed.addEventListener?.('change',sync);
+ reduced.addEventListener?.('change',sync);
  sync();
 })();

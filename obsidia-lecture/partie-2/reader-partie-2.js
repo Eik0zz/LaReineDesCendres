@@ -98,6 +98,7 @@ async function toggle(el,automatic=false){
   resetSlider(el);sync();
  }
  q('[data-error]',el).hidden=true;mode='starting';
+ if(sound.error)sound.load();
  const nonce=++playVersion;
  try{
   await sound.play();
@@ -127,6 +128,7 @@ nowSeek.addEventListener('input',()=>{
  sync();
 });
 for(const event of ['timeupdate','durationchange','loadedmetadata','seeked','error'])sound.addEventListener(event,sync);
+sound.addEventListener('error',()=>{if(current&&sound.error){mode='error';q('[data-error]',current).hidden=false;status();}});
 for(const event of ['playing','pause','ended'])sound.addEventListener(event,()=>{if(current&&mode!=='error'){mode=sound.paused?'paused':'playing';status();}});
 sound.addEventListener('error',()=>{if(current&&sound.getAttribute('src')){mode='error';q('[data-error]',current).hidden=false;status();}});
 nowPlay.addEventListener('click',()=>void toggle(current));

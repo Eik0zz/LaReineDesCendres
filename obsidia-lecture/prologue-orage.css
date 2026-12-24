@@ -1,6 +1,6 @@
 /* The original atmosphere and opacity transitions stay in prologue-vivant.css. */
 .guardian-storm{display:none}
-@media(min-width:1280px) and (min-height:640px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+@media(min-width:1280px) and (min-height:640px) and (hover:hover) and (pointer:fine){
  .prologue-orage-mounted .guardian-slot{
   --storm-width:min(calc(190px + var(--watch-extra)),calc((100vh - var(--watch-top) - 22px) * .49),290px);
   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;
